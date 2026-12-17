@@ -1,0 +1,48 @@
+{
+  "name": "nudge-ai-time",
+  "version": "0.1.0",
+  "description": "Zero-dependency local CLI that tracks your Claude Code and OpenAI Codex coding hours from local JSONL session logs. 100% offline.",
+  "type": "module",
+  "bin": {
+    "nudge-ai-time": "./bin/nudge-ai-time.mjs"
+  },
+  "exports": {
+    ".": "./lib/parser.mjs",
+    "./format": "./lib/format.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "keywords": [
+    "claude-code",
+    "codex",
+    "openai-codex",
+    "time-tracker",
+    "cli",
+    "local-first",
+    "privacy",
+    "developer-tools",
+    "ai-coding",
+    "nudge-focus"
+  ],
+  "author": "Nika Dolidze <support@nudgefocus.app>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nikushiks/nudge-ai-time.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nikushiks/nudge-ai-time/issues"
+  },
+  "homepage": "https://nudgefocus.app",
+  "scripts": {
+    "start": "node ./bin/nudge-ai-time.mjs"
+  }
+}
