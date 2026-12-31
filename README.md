@@ -13,7 +13,7 @@ npx github:nikushiks/nudge-ai-time
 Or install globally:
 
 ```bash
-npm install -g nudge-ai-time
+npm install -g github:nikushiks/nudge-ai-time
 nudge-ai-time --today
 ```
 
@@ -62,7 +62,7 @@ Want a calm Mac menu bar UI + app/website blocking while coding? https://nudgefo
 
 ## How active coding time is calculated
 
-`nudge-ai-time` uses the same local-first heuristic built into [Nudge Focus 1.5](https://nudgefocus.app/?utm_source=oss_cli):
+`nudge-ai-time` estimates time the same way as the optional time tracking in [Nudge](https://nudgefocus.app/?utm_source=oss_cli):
 
 1. **Local JSONL scan only:** walks `~/.claude/projects` and `${CODEX_HOME:-~/.codex}/sessions` for `.jsonl` files, safely skipping symlinks, Claude Code `subagents/` sidechain transcripts (`isSidechain: true`), and malformed JSON lines.
 2. **Automated run exclusion:** skips headless SDK runs (`entrypoint: "sdk-ts"` or `"sdk-py"`) and any optional prompt prefixes passed via `--skip-prompt-prefix` so background jobs do not inflate your personal coding hours.
@@ -80,13 +80,18 @@ const report = analyzeAgentTime({ days: 7 });
 console.log(formatTerminalReport(report));
 ```
 
-## Looking for a calm Mac menu bar UI + focus blocker?
+## The Mac app from the same maker
 
-This CLI is open-source (MIT) from the maker of **[Nudge Focus](https://nudgefocus.app/?utm_source=oss_cli)** — a native macOS app (macOS 13+, Apple silicon M1 and later) that blocks distracting apps and websites across Safari, Chrome, Arc, Brave, Edge, Opera, Vivaldi, and other installed Chromium browsers, includes a built-in Pomodoro timer with live menu bar countdown, and offers optional local-only time tracking in Analytics (hourly timeline across apps, websites, Claude Code, and Codex).
+This CLI is open source (MIT). I also make [Nudge](https://nudgefocus.app/?utm_source=oss_cli), a paid Mac app with four tools:
 
-- 7-day free trial per Mac (no account, no email, no card to start)
-- Lifetime Access: **$9.99 once** (no subscription)
-- Support: `support@nudgefocus.app`
+- **Focus:** blocks distracting apps and websites while a session runs. Its optional time tracking lists Claude Code and Codex time by project.
+- **Voice:** offline dictation with six on-device models.
+- **Clipboard:** searchable clipboard history with pins and Paste Stack.
+- **Capture:** screenshots with solid redaction, useful for hiding keys before you share an image.
+
+Nudge costs $12.99 once after a 7-day trial, with no card to start. It needs Apple silicon and macOS 14 or later. You do not need it to use this CLI.
+
+Not related to nudgeformac.com, the usage coach for Claude Code and Codex.
 
 ## License
 
